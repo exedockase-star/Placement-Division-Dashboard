@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASE - Placement Division Dashboard</title>
+    <!-- Import Noto Serif Condensed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Condensed:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0E5774;
+            --secondary-teal: #13A8B4;
+            --bg-color: #f8fafc;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Noto Serif Condensed', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary-blue);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0b465e 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(14, 87, 116, 0.2);
+            border-bottom: 6px solid var(--secondary-teal);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            margin-top: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #d1e8f0;
+        }
+
+        /* --- Layout & Spacing --- */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto 80px auto; 
+            padding: 0 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Accordion Cards --- */
+        details.card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+            border-left: 8px solid var(--secondary-teal);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        details.card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        summary {
+            background-color: #ffffff;
+            padding: 24px 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        summary:hover {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 2.2rem;
+            color: var(--secondary-teal);
+            font-weight: 400;
+            transition: transform 0.3s ease, color 0.3s ease;
+            line-height: 1;
+        }
+
+        summary:hover::after {
+            color: #ffffff;
+        }
+
+        details[open] summary {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        details[open] summary::after {
+            content: '−';
+            color: #ffffff;
+        }
+
+        .card-body {
+            padding: 35px 40px;
+            background-color: #ffffff;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            animation: fadeInDown 0.4s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Typography Inside Cards --- */
+        h3 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-teal);
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #445566;
+        }
+
+        /* --- Tables --- */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.1rem;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #eef2f5;
+            padding: 18px 20px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #334455;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fcfdfe;
+        }
+
+        tr:hover td {
+            background-color: rgba(19, 168, 180, 0.05); 
+        }
+        
+        /* --- Footer Aligned to Left Edge of Container --- */
+        footer {
+            background-color: var(--primary-blue);
+            padding: 25px 0;
+            border-top: 4px solid var(--secondary-teal);
+        }
+
+        footer p {
+            max-width: 1100px; /* Matches main container max-width */
+            margin: 0 auto;
+            padding: 0 20px; /* Matches main container padding */
+            color: #ffffff;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-align: left; /* Left align text */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>KASE - Placement Division</h1>
+        <div class="subtitle">Current Activities & Status Dashboard</div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. Indo-German Partnership -->
+        <details class="card">
+            <summary>1. Indo-German Partnership – Tripartite Collaboration with KSUM and NXTGN Start-Up Factory</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>The Indo-German partnership with NXTGN Start-Up Factory, Germany, originated from the "Synergies in Motion: Kerala–Germany Partnership" programme held on 24-25 October 2025, which facilitated interaction between a 27-member German business delegation and Kerala's industry leaders. As a significant outcome, a Tripartite Letter of Intent (LOI) was signed on 14 December 2025 during Huddle Global 2025, between Kerala Academy for Skills Excellence (KASE), Kerala Startup Mission (KSUM), and NXTGN Start-Up Factory, in the presence of the Hon'ble Chief Minister and Hon'ble Minister for Labour & Skills. The collaboration aims to establish approximately 300 deep-tech startups in Kerala, leveraging NXTGN's investment corpus of over ₹9,000 crore (€1 Billion). KASE's role is pivotal in driving talent development and skill alignment initiatives, while KSUM leads startup acceleration and ecosystem connectivity, and NXTGN provides deep-tech expertise, market access, and venture capital.</p>
+                
+                <h3>Current Status & Way Forward</h3>
+                <p>Following the LOI signing, a comprehensive "Startup Infinity Agreement" was drafted to formalize the collaboration framework across three core pillars: Talent, Startups, and Research (TSR). The agreement was initially shared by NXTGN in June 2026, and feedback was provided by KASE on 18 July 2026, requesting KASE's inclusion as a co-signatory. NXTGN responded positively on 21 July 2026, confirming KASE's role. Subsequently, KSUM prepared a revised draft incorporating KASE as a co-signatory, which is currently under review. However, there is a critical governance gap in the draft—KASE is not represented in the Joint Steering Committee (JSC), which will oversee implementation and decision-making. This needs to be addressed before finalization.</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges / Concerns</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Startup Infinity Agreement (MoU) under review; KASE included as co-signatory in latest draft</td>
+                                <td>KASE not represented in Joint Steering Committee (JSC) – needs amendment</td>
+                                <td>Finalize MoU with KASE's representation in JSC; obtain legal vetting and signatures</td>
+                            </tr>
+                            <tr>
+                                <td>Startup list of 20 companies shared with NXTGN for German market entry via Pitchload</td>
+                                <td>-</td>
+                                <td>Facilitate onboarding of selected startups on Pitchload platform</td>
+                            </tr>
+                            <tr>
+                                <td>Meeting with NXTGN was proposed for week of 20 July 2026 but did not take place</td>
+                                <td>Meeting not held; no rescheduled date confirmed yet</td>
+                                <td>Follow up with KSUM and NXTGN to reschedule the meeting at the earliest</td>
+                            </tr>
+                            <tr>
+                                <td>NXTGN's participation in Huddle Global 2026 under discussion</td>
+                                <td>Urgent clarity required due to German summer vacation season</td>
+                                <td>Confirm NXTGN's booth and startup delegation for Huddle Global 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+        <!-- 2. State Job Portal & Skill Registry -->
+        <details class="card">
+            <summary>2. State Job Portal & Skill Registry</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>The State Job Portal (SJP) and Skill Registry are flagship initiatives of the Labour and Skills Department, Government of Kerala, implemented through the Kerala Academy for Skills Excellence (KASE). Conceived in 2016, the project aimed to create a unified, government-authorized single-window system connecting job seekers, employers, training institutes, and service providers across the State. The project evolved through two agreements with KELTRON as the technical implementation partner – an initial agreement of ₹8.20 Lakhs in July 2017 for the "State Job Market Information System" (SJMIS), followed by a revised agreement of ₹48 Lakhs in March 2018 for the comprehensive "State Job Portal". The Skill Registry, a key component of the ecosystem, was designed to maintain a comprehensive database of skilled manpower across Kerala, serving as a centralized repository capturing details of individuals who have undergone skill training through various government and private training providers including ITIs, Kudumbashree, and other skill development programmes. The registry enables employers to search and identify candidates based on specific skill requirements, facilitates better placement tracking, and supports the government in policy-making and skill gap analysis. It was intended to integrate with AADHAAR to ensure unique identification and prevent duplication, and to provide mobile accessibility for wider reach. However, like the main portal, the Skill Registry has faced similar challenges including non-functional mobile applications and disconnected communication gateways.</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges / Concerns</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>State Job Portal – Web Application – Developed but currently offline</td>
+                                <td>Domain name and SSL certificates expired; KELTRON disconnected server and withheld database access due to non-payment of AMC dues</td>
+                                <td>Renew domain and SSL certificates; direct KELTRON to migrate portal to State Data Centre (SDC)</td>
+                            </tr>
+                            <tr>
+                                <td>State Job Portal – Mobile Application – Developed but non-operational</td>
+                                <td>Built on obsolete Ionic platform; not functional on current Android versions</td>
+                                <td>Enforce KELTRON to rebuild on proper platform at their cost OR initiate legal action; explore alternative vendors</td>
+                            </tr>
+                            <tr>
+                                <td>Skill Registry – Web Application – Developed but currently offline</td>
+                                <td>Domain name and SSL certificates expired; KELTRON disconnected server and withheld database access due to non-payment of AMC dues</td>
+                                <td>Renew domain and SSL certificates; direct KELTRON to migrate Skill Registry to State Data Centre (SDC)</td>
+                            </tr>
+                            <tr>
+                                <td>Skill Registry – Mobile Application – Developed but non-operational</td>
+                                <td>Built on obsolete Ionic platform; not functional on current Android versions</td>
+                                <td>Enforce KELTRON to rebuild on proper platform at their cost OR initiate legal action; explore alternative vendors</td>
+                            </tr>
+                            <tr>
+                                <td>SMS/Email Gateway – Disconnected</td>
+                                <td>Previously used third-party services (Zoho) which have since been disconnected</td>
+                                <td>Integrate government-approved Email and SMS gateways through NIC</td>
+                            </tr>
+                            <tr>
+                                <td>Security Audit</td>
+                                <td>Comprehensive CERT-IN empanelled audit pending</td>
+                                <td>Conduct mandatory security audit through CERT-IN empanelled agency prior to SDC deployment</td>
+                            </tr>
+                            <tr>
+                                <td>Pending Payments – AMC 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26, 2026-27</td>
+                                <td>KELTRON has disconnected services citing non-payment</td>
+                                <td>Phased settlement: 50% upon successful SDC deployment and live demonstration; remaining 50% after complete source code handover</td>
+                            </tr>
+                            <tr>
+                                <td>Hosting – Currently on KELTRON servers</td>
+                                <td>Dependency on KELTRON for hosting; risk of repeated suspension</td>
+                                <td>Migrate hosting to State Data Centre</td>
+                            </tr>
+                            <tr>
+                                <td>Legacy Technology – Outdated 2015-2018 architecture</td>
+                                <td>Platform relies on obsolete technology; not sustainable long-term</td>
+                                <td>Maintain legacy system for maximum one year; initiate development of new modernized portal with AI features</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+        <!-- 3. MoU with Erfurt Chamber of Crafts -->
+        <details class="card">
+            <summary>3. MoU with Erfurt Chamber of Crafts (Germany)</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>The proposed MoU with Erfurt Chamber of Crafts (HWK Erfurt), Germany, aims to establish an international collaboration for vocational education, dual training, and skilled workforce mobility between Kerala and Thuringia, Germany. A State-level delegation visited Germany from 12-19 October 2025 for preliminary discussions, followed by a follow-up delegation from HWK Erfurt visiting Kerala from 12-14 March 2026. Institutional visits were conducted at Government ITI for Women, Kazhakkoottam; Government ITI, Chackai; and Government Polytechnic College, Vattiyoorkkavu. A revised draft MoU has been submitted to the Government for Law Department vetting. The MoU is non-legally binding with no financial liability, and is compliant with the Digital Personal Data Protection Act, 2023 and Kerala State Data Policy. Key focus areas include promotion of vocational education and dual training, knowledge exchange and pilot projects, facilitation of fair educational and labour migration, and a proposed German Dual Education Centre at Thiruvananthapuram.</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges / Concerns</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Approved draft MoU and cover letter submitted to Government on 1 July 2026</td>
+                                <td>Awaiting Law Department vetting and MEA clearance</td>
+                                <td>Obtain Law Department vetting</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+        <!-- 4. Vocational Training in Germany -->
+        <details class="card">
+            <summary>4. Vocational Training in Germany – Brown Bakery</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>The Vocational Training in Germany – Brown Bakery initiative is a three-year vocational training programme in Germany for Kerala ITI students, offering a monthly stipend of 900 Euros. The 32nd Board Meeting sanctioned the agreement. A pilot programme was successfully conducted with two candidates – Fijas Faisal Chalumpattil and Muhammed Yasir Vailasseri – who were selected and placed in Germany. Both candidates completed their OJT at Crya Café, Varkala with a stipend of ₹7,000 per month along with free lodging and boarding. They have since received German visas and commenced their training in Germany. Costs borne by candidates are limited to visa processing, flight tickets, and insurance only. Declarations have been obtained confirming that no payments were made to any party for placement. The draft MoU has been legally vetted and a revised version has been submitted for approval. However, it has been directed by the Managing Director that the MoU may be placed before the next Board meeting for consideration before finalization.</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges / Concerns</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pilot programme successfully completed; 2 candidates currently in Germany</td>
+                                <td>Need to scale up to benefit more ITI students</td>
+                                <td>Execute MoU with Brown Bakery</td>
+                            </tr>
+                            <tr>
+                                <td>Draft MoU legally vetted and submitted for approval</td>
+                                <td>MoU to be placed before the next Board meeting for consideration</td>
+                                <td>Place MoU before next Board meeting</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+        <!-- 5. Sister-State Partnership -->
+        <details class="card">
+            <summary>5. Sister-State Partnership – Kerala & Hessen (Germany)</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>The proposed Sister-State Partnership between Kerala and Hessen, Germany, aims to establish a strategic international collaboration for skill development, talent mobility, and economic cooperation. A high-level delegation visited Germany from 12-19 January 2025, during which meetings were held with Hon. Minister Heike Hofmann and State Secretary Ms. Manuel Strube. Both sides expressed keen interest in establishing the partnership. A draft Letter of Intent (LoI) has been prepared and approved, and submitted to the State of Hessen. Key focus areas include skill development and vocational training, dual-training model (Duales Studium), academic preparatory pathways (Studienkolleg), and talent mobility and investment opportunities.</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges / Concerns</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Draft LoI prepared and approved; submitted to State of Hessen</td>
+                                <td>Awaiting formal response from Hessen</td>
+                                <td>Await response from State of Hessen</td>
+                            </tr>
+                            <tr>
+                                <td>Both sides expressed keen interest during January 2025 visit</td>
+                                <td>Formal commitment pending</td>
+                                <td>Sign Letter of Intent</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+        <!-- 6. RA License -->
+        <details class="card">
+            <summary>6. RA License (Recruitment of Emigration Act)</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>Kerala Academy for Skills Excellence (KASE), functioning as the State Skill Development Mission and a Section 8 Company under the Government of Kerala, is mandated to equip the youth of the State with globally competitive skills for gainful employment both within India and overseas. In alignment with this objective, the 33rd Board Meeting of KASE held on 24th January 2025 authorized the Managing Director to apply for a Registration Certificate under the Recruitment of Emigration Act (RA License) to facilitate international employment opportunities for skilled candidates trained under various initiatives of the State. The 34th Board Meeting formally approved the application and the necessary financial actions, including the Bank Guarantee and registration fee.</p>
+                <p>The online application process required submission of personal documents (PAN Card, Aadhaar Card, and Income Tax Returns) for all Board Members. Since the Board comprises high-ranking government officials, obtaining these documents was challenging. The Ministry of External Affairs, upon intervention by the Protector of Emigrants Office, waived the requirements for Police Verification and Educational Qualification Reports for Board Members, while confirming that PAN Card, Aadhaar Card, and Income Tax Returns remained mandatory. The required documents were subsequently collected from Board Members after obtaining necessary approvals. The mandatory affidavits (Forms II, III, and IV) were prepared, verified, and approved. Financial approvals were obtained for the Security Deposit of ₹50,00,000 (Bank Guarantee), the registration fee of ₹25,000, and attestation charges. After all documents were uploaded and payments processed, KASE successfully submitted the online application on 4th February 2026 (ARN: PT9432291).</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges / Concerns</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Online application submitted to MEA (4 February 2026); ARN: PT9432291</td>
+                                <td>Approval pending from Ministry of External Affairs</td>
+                                <td>Obtain RA License from Ministry of External Affairs</td>
+                            </tr>
+                            <tr>
+                                <td>All mandatory documents uploaded and verified; financial approvals and statutory payments completed</td>
+                                <td>-</td>
+                                <td>Commence facilitation of overseas employment opportunities upon receipt of license</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+        <!-- 7. MoU with Hands On Solution GmbH -->
+        <details class="card">
+            <summary>7. MoU with Hands On Solution GmbH, Germany</summary>
+            <div class="card-body">
+                <h3>Background</h3>
+                <p>KASE has been actively exploring international mobility opportunities for skilled professionals from Kerala. In this context, discussions were initiated with Hands On Solution GmbH, Germany, following an invitation from the Honorary Consul of the Federal Republic of Germany in June 2024. Hands On Solution GmbH was introduced as the official HR consultancy firm of Deutsche Bahn AG (German Railways), which is in the process of expanding its services and requires Engineering/ITI professionals in the fields of Mechanical and Civil Engineering.</p>
+                <p>A high-level delegation from Deutsche Bahn AG visited KASE on 26 June 2024 for discussions. The delegates committed to providing a list of prioritized job roles along with specific skill sets required for Deutsche Bahn. They also suggested establishing a framework akin to the "Triple Win" model for facilitating the mobility of technical talents to Germany, and exploring a pilot project.</p>
+                <p>The 32nd Board Meeting authorized the Managing Director to identify candidates for the post of Machinist in Rail Track Laying Machines for German Railways, as identified by Hands On. KASE invited applications, received 834 responses, shortlisted 10 candidates, and conducted an online training session. Hands On shortlisted 3 candidates, and an interview was jointly conducted on 24 October 2024 by representatives from Hands On, KASE, and M/s. Schweerbau (the contracting company of DB AG). The company selected the candidates, who were enrolled for German language training at Goethe Zentrum and successfully completed their A2 level certification. After completing visa processing and on-the-job training at KMRL, all three candidates have been successfully deployed to Germany and have commenced their career with Schweerbau GmbH.</p>
+                <p>Subsequently, the 32nd Board Meeting approved the proposal to sign a Letter of Intent (LoI) with Hands On Solution GmbH, subject to conditions: (i) the Managing Director shall assess the level of association of Hands On with Deutsche Bahn AG; and (ii) the LoI shall include a clause on statutory clearances. KASE obtained a certificate from DB AG confirming that Hands On is registered as a supplier. The revised LoI, with the statutory clearances clause incorporated, has been submitted for Board approval and is scheduled for the next Board meeting.</p>
+
+                <h3>Current Status at a Glance</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Current Activities</th>
+                                <th>Challenges</th>
+                                <th>Future Plans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Revised draft LoI prepared as per Board conditions; statutory clearances clause incorporated</td>
+                                <td>Clarification on Hands On's status as an authorised recruitment agency of DB AG – only supplier relationship established</td>
+                                <td>Place revised LoI before the next Board meeting for consideration and approval</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
+    </div>
+
+    <!-- The updated Copyright Footer -->
+    <footer>
+        <p>&copy; 2026 Kerala Academy for Skills Excellence (KASE) - Placement Division</p>
+    </footer>
+
+    <!-- Accordion Script: Auto-closes other open tabs for a cleaner UI experience -->
+    <script>
+        const details = document.querySelectorAll('details');
+        details.forEach(targetDetail => {
+            targetDetail.addEventListener('click', () => {
+                details.forEach(detail => {
+                    if (detail !== targetDetail) {
+                        detail.removeAttribute('open');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
