@@ -28,33 +28,34 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* --- Header --- */
+        /* --- Upgraded White Header for Logo --- */
         header {
-            background-color: var(--primary-blue);
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #0b465e 100%);
-            color: white;
-            padding: 50px 20px;
+            background-color: #ffffff;
+            padding: 35px 20px;
             text-align: center;
-            box-shadow: 0 6px 15px rgba(14, 87, 116, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 8px solid var(--primary-blue);
             border-bottom: 6px solid var(--secondary-teal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
             position: relative;
         }
 
-        header h1 {
-            margin: 0;
-            font-size: 2.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            font-weight: 700;
+        .header-logo {
+            max-width: 100%;
+            height: auto;
+            max-height: 110px; /* Controls the size of the logo */
+            object-fit: contain;
         }
 
         header .subtitle {
-            font-size: 1.3rem;
-            margin-top: 12px;
-            font-weight: 400;
+            font-size: 1.4rem;
+            font-weight: 700;
             letter-spacing: 2px;
-            color: #d1e8f0;
+            color: var(--primary-blue);
+            text-transform: uppercase;
         }
 
         /* --- Layout & Spacing --- */
@@ -217,20 +218,21 @@
         }
 
         footer p {
-            max-width: 1100px; /* Matches main container max-width */
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 20px; /* Matches main container padding */
+            padding: 0 20px;
             color: #ffffff;
             font-size: 1.1rem;
             letter-spacing: 1px;
-            text-align: left; /* Left align text */
+            text-align: left;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>KASE - Placement Division</h1>
+        <!-- The logo replaces the H1 text here -->
+        <img src="IT DIVISION.jpg" alt="KASE Placement Division Logo" class="header-logo">
         <div class="subtitle">Current Activities & Status Dashboard</div>
     </header>
 
@@ -518,12 +520,11 @@
 
     </div>
 
-    <!-- The updated Copyright Footer -->
     <footer>
         <p>&copy; 2026 Kerala Academy for Skills Excellence (KASE) - Placement Division</p>
     </footer>
 
-    <!-- Accordion Script: Auto-closes other open tabs for a cleaner UI experience -->
+    <!-- Accordion Script -->
     <script>
         const details = document.querySelectorAll('details');
         details.forEach(targetDetail => {
